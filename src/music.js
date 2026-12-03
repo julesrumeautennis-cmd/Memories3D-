@@ -18,7 +18,7 @@ function setup(){
   window.onSpotifyIframeApiReady=api=>{
     api.createController(document.querySelector('#embed'),{uri:'spotify:track:'+id,width:'100%',height:80},c=>{
       controller=c;
-      c.addListener('ready',()=>{ready=true;if(desired)c.play();});
+      c.addListener('ready',()=>{ready=true;if(desired&&(document.body.dataset.screen==='home'||fogAudible))c.play();});
       c.addListener('playback_update',({data})=>{
         const active=!data.isPaused;
         music.classList.toggle('playing',active);
@@ -32,7 +32,7 @@ button.addEventListener('click',()=>{
   if(desired){desired=false;controller?.pause();if(!controller)panel.querySelector('iframe')?.remove();show(false);music.classList.remove('playing');return;}
   desired=true;show(true);setup();if(ready)controller.play();else if(!document.querySelector('#embed iframe')&&loading)setTimeout(()=>{if(!controller&&desired)fallback();},4500);
 });
-export function onEntry(){show(false);}
+export function onEntry(){show(false);if(!fogAudible)quietTrack();}
 document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!music.contains(e.target))show(false);});
 
 // A quiet air sound gives the fog a sound bed even when no track is playing.
@@ -55,10 +55,15 @@ export function enterFogAudio(){
   if(desired&&ready&&fogAudible)controller.play();
 }
 export function fogSoundEnabled(){return fogAudible;}
+function quietTrack(){
+  if(!desired)return;
+  if(controller)controller.pause();
+  else panel.querySelector('iframe')?.remove();
+}
 export function toggleFogSound(){
   fogAudible=!fogAudible;
   if(fogAudible)enterFogAudio();
-  else{if(atmosphere)void atmosphere.suspend().catch(()=>{});if(desired&&ready)controller.pause();}
+  else{if(atmosphere)void atmosphere.suspend().catch(()=>{});quietTrack();}
   return fogAudible;
 }
 export function leaveFogAudio(){if(atmosphere)void atmosphere.suspend().catch(()=>{});}
