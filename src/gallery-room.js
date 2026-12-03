@@ -11,7 +11,10 @@ export function makeRoom(scene) {
         color+=vec3(.15,.115,.075)*pow(max(0.,dot(d,normalize(vec3(-.48,.14,-1.)))),5.);
         gl_FragColor=vec4(color,1.);}`,
   }));
+  // The floor is a depth cue. Its plane may intersect a low-floating photo as
+  // it opens, so it must leave the depth buffer available for that volume.
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(280,280),new THREE.ShaderMaterial({
+    depthWrite:false,
     vertexShader:`varying vec3 wp;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
     fragmentShader:`varying vec3 wp;
       void main(){
@@ -30,6 +33,7 @@ export function makeRoom(scene) {
         gl_FragColor=vec4(mix(color,horizon,haze),1.);
       }`,
   }));
+  sky.renderOrder=-2;floor.renderOrder=-1;
   floor.rotation.x=-Math.PI/2;
   scene.add(sky,floor);
   const canvas=document.createElement('canvas');canvas.width=canvas.height=128;

@@ -49,7 +49,8 @@ export function startWorld(el,memories,cameras,onVisit) {
     photo.unfold=0;photo.size=photo.base;
     photo.display(photo.base,0);
     const button=document.createElement('button');button.textContent='Approach '+m.title;
-    button.addEventListener('click',()=>focus(m.id),opts);index.append(button);
+    button.addEventListener('click',()=>{focus(m.id);el.focus({preventScroll:true});},opts);
+    index.append(button);
     return photo;
   });
   const linePoints=[];

@@ -50,6 +50,26 @@ test('mobile keeps an imported photo across reloads and approaches it inside the
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
+test('the floor stays behind a low-floating portrait when it unfolds',async({page})=>{
+  await page.goto('/');await page.getByRole('button',{name:'Explore The red room'}).click();
+  const world=page.locator('#world');
+  await expect(world).toHaveAttribute('data-detail','red-room',{timeout:65_000});
+  // The lower wall in this source is deep red. A floor depth-write erased it.
+  await expect.poll(async()=>{
+    const frame=await world.screenshot({type:'jpeg'});
+    return page.evaluate(async encoded=>{
+      const image=new Image();image.src='data:image/jpeg;base64,'+encoded;await image.decode();
+      const c=document.createElement('canvas');c.width=20;c.height=20;
+      const ctx=c.getContext('2d');
+      ctx.drawImage(image,image.width*.32,image.height*.735,image.width*.13,image.height*.065,0,0,20,20);
+      const pixels=ctx.getImageData(0,0,20,20).data;
+      let red=0;
+      for(let i=0;i<pixels.length;i+=4)if(pixels[i]>pixels[i+1]*1.7+12)red++;
+      return red/400;
+    },frame.toString('base64'));
+  },{timeout:12_000}).toBeGreaterThan(.75);
+});
+
 test('guest photographs are credited separately and invalid imports preserve the collection',async({page})=>{
   await page.goto('/');await page.getByRole('button',{name:'5 guest photographs'}).click();
   await expect(page.locator('#credit-list li')).toHaveCount(5);await page.keyboard.press('Escape');
