@@ -8,13 +8,22 @@ export async function mountSplat(el,memory,cameraData,signal) {
   const gl=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
   const scene=new THREE.Scene();
   scene.background=new THREE.Color(0xffffff);
-  gl.setPixelRatio(Math.min(devicePixelRatio,2));
-  const spark=new SparkRenderer({renderer:gl,enableLod:false});
+  const context=gl.getContext();
+  const info=context.getExtension('WEBGL_debug_renderer_info');
+  const driver=info?context.getParameter(info.UNMASKED_RENDERER_WEBGL):'';
+  const software=/swiftshader|llvmpipe|software rasterizer|software renderer/i.test(driver);
+  gl.setPixelRatio(software?Math.min(1,640/innerWidth):Math.min(devicePixelRatio,2));
+  let dirty=true;
+  const spark=new SparkRenderer({
+    renderer:gl,enableLod:software,lodSplatCount:software?32_000:undefined,
+    onDirty:()=>{dirty=true;},
+  });
   scene.add(spark);
   const data=cameraData;
   const aspect=data.width/data.height;
   const camera=new THREE.PerspectiveCamera(data.fovY,aspect,.005,Math.max(2000,(data.farDepth||1)*5));
-  const mesh=new SplatMesh(memory.splat?{url:memory.splat,extSplats:true,lod:false}:{fileBytes:memory.bytes,fileName:'memory.ply',extSplats:true,lod:false});
+  const source=memory.splat?{url:memory.splat}:{fileBytes:memory.bytes,fileName:'memory.ply'};
+  const mesh=new SplatMesh({...source,extSplats:!software,lod:software});
   if(!memory.splat)mesh.rotation.x=Math.PI;
   const dispose=()=>{
     gl.setAnimationLoop(null);resizeObserver.disconnect();canvas.remove();host.classList.remove('ready');
@@ -23,6 +32,7 @@ export async function mountSplat(el,memory,cameraData,signal) {
   function resize(){
     const w=Math.min(innerWidth,innerHeight*aspect),h=w/aspect;
     gl.setSize(Math.ceil(w),Math.ceil(h));
+    dirty=true;
   }
   const resizeObserver=new ResizeObserver(resize);
   const opts={signal};
@@ -33,7 +43,7 @@ export async function mountSplat(el,memory,cameraData,signal) {
     initialized=true;
     if(signal.aborted)return;
     scene.add(mesh);host.replaceChildren(canvas);resize();resizeObserver.observe(el);
-    let x=0,y=0,z=0,dx=0,dy=0,dz=0,drag,lastPinch=0,frames=0;
+    let x=0,y=0,z=0,dx=0,dy=0,dz=0,drag,lastPinch=0,shown=false;
     const pointers=new Map();
     const limit=Math.max(.015,data.nearDepth*.11),focus=Math.max(data.nearDepth,data.medianDepth);
     el.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,dx,dy];},opts);
@@ -59,11 +69,19 @@ export async function mountSplat(el,memory,cameraData,signal) {
       if(['s','arrowdown'].includes(k))dz=clamp(dz+.15,-1.5,.55);
     },opts);
     gl.setAnimationLoop(()=>{
-      x+=(dx-x)*.14;y+=(dy-y)*.14;z+=(dz-z)*.14;
+      const moving=Math.max(Math.abs(dx-x),Math.abs(dy-y),Math.abs(dz-z))>.0005;
+      if(shown&&!dirty&&!moving)return;
+      dirty=false;
+      const ease=software?1:.2;
+      x+=(dx-x)*ease;y+=(dy-y)*ease;z+=(dz-z)*ease;
       camera.position.set(x*limit,y*limit,z*limit);
       camera.lookAt(0,0,-focus);
       gl.render(scene,camera);
-      if(++frames===4){host.classList.add('ready');el.querySelector('#viewer-status').textContent='';}
+      if(!shown && spark.activeSplats>0){
+        shown=true;
+        host.classList.add('ready');
+        el.querySelector('#viewer-status').textContent='';
+      }
     });
   } catch(e) {
     if(!signal.aborted){signal.removeEventListener('abort',dispose);dispose();}

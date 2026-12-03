@@ -40,4 +40,3 @@ export type SharpWorkerResponse = { id: number } & (
     }
   | { type: 'error'; message: string }
 );
-
