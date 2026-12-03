@@ -60,3 +60,24 @@ h2{font-size:43px;line-height:1;margin:6px 0 12px;letter-spacing:-.035em}dialog 
 @media(max-width:700px){.intro h1 em{margin-left:.11em}.intro h1 em:before{content:none}}
 
 #show-credits{padding:0;color:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c9bfce}#credit-list{list-style:none;margin:18px 0 0;padding:0}#credit-list li{padding:9px 0;border-top:1px solid var(--line)}#credit-list a{color:#55465c}#credit-list span{display:block;margin-top:3px;font-size:12px}
+
+/* The controls sit above the fog like the small serif controls in the demo. */
+#world{background:#c7cacc;color:#414345;font-family:Georgia,'Times New Roman',serif}
+.fog-bar{position:absolute;z-index:2;top:max(15px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}
+.fog-albums,.fog-tools{display:flex;align-items:center;gap:7px;pointer-events:auto;max-width:44%;flex-wrap:wrap}
+.fog-tools{justify-content:flex-end}
+.fog-bar button{color:#424447;font-family:inherit;background:rgba(249,249,246,.64);border:1px solid rgba(255,255,255,.46);border-radius:999px;padding:7px 12px;min-height:29px;font-size:12px;line-height:1.1;white-space:nowrap;cursor:pointer;transition:background .2s}
+.fog-bar button:hover,.fog-albums button[aria-pressed=true]{background:rgba(255,255,253,.91)}
+.fog-bar button:focus-visible{outline:2px solid #737c85;outline-offset:2px}
+.fog-date{position:absolute;left:50%;top:9px;transform:translateX(-50%);font-size:10px;line-height:1.25;letter-spacing:.28em;text-transform:uppercase;text-align:center;white-space:nowrap;color:#56595c;text-shadow:0 1px 6px #ffffff9c}
+#world-caption,.fog-guide{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;font-family:inherit;background:transparent;text-shadow:0 1px 5px #fff,0 0 2px #fff;max-width:92vw}
+#world-caption{bottom:44px;font-size:13px;color:#414649;letter-spacing:.06em}
+.fog-guide{bottom:max(15px,env(safe-area-inset-bottom));font-size:11px;letter-spacing:.035em;color:#53585b;opacity:.74;white-space:nowrap}
+@media(max-width:900px){.fog-date{top:40px}}
+@media(max-width:600px){
+  .fog-bar{top:max(9px,env(safe-area-inset-top));left:9px;right:9px}
+  .fog-albums,.fog-tools{gap:4px;max-width:57%}.fog-tools{max-width:42%}
+  .fog-bar button{min-height:27px;padding:6px 8px;font-size:11px}
+  .fog-date{top:63px;font-size:9px;letter-spacing:.21em}
+  .fog-guide{font-size:10px;white-space:normal;width:90%;bottom:max(13px,env(safe-area-inset-bottom))}
+}

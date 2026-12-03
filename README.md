@@ -5,8 +5,8 @@ Jules’ English-language personal memory space combines four personal photograp
 ## Explore
 
 - On the entry page, drag Jules to spin the modeled character through 360 degrees. Drag vertically to tilt the view. Drag his shoes to move him across the platform, or tap his body to make him jump and wave. Touch his pink brain to enter the archive. With keyboard focus on the character, arrow keys turn, WASD walks, Space plays and Enter enters.
-- The memory room has one perspective camera, a shaded floor and floating photographs at different heights and depths. Its small coloured orbs are Gaussian reconstructions. Scroll over one or pinch toward it to unfold it in place. The detailed reconstruction streams into the same position. Drag for parallax and scroll outward to pull back.
-- Drag elsewhere to look around. WASD moves, Q/E change height, Shift-drag pans. Tab to a memory and press Enter to approach it using the keyboard. Escape pulls back from a photograph, then returns to the entry page. Browser Back also returns to the entrance.
+- After the portal, photographs hang in a pearl-grey fog as loose clouds of coloured Gaussians. Pick a collection at the top to fly toward its island. Scroll over a cloud, pinch, or select it to bring the particles together. Its full SHARP reconstruction comes into focus with feathered edges. Keep scrolling to travel farther into the image. The date above the fog comes from the photograph when known.
+- Drag elsewhere to look around. WASD moves, Shift moves faster, Q/E change height and Shift-drag pans. The head-tracking control (T) optionally uses the front camera for local parallax. Leaving the fog releases the camera. Sound toggles the ambient air and the selected track. Tab to a memory and press Enter to approach it using the keyboard. Return to the fog or Escape pulls back from a photograph. Escape from the fog returns to the entry page. Browser Back also returns to the entrance.
 - The entry page’s play button opens the official Spotify player for **Innerbloom** by RÜFÜS DU SOL. Playback availability depends on Spotify and browser autoplay settings.
 
 ## Add memories

@@ -3,7 +3,7 @@ import {seeds,tags} from './memories.js';
 import seedHashes from './seed-hashes.json';
 import {read,change,prepare} from './store.js';
 import {decorate} from './orbits.js';
-import {onEntry} from './music.js';
+import {onEntry,enterFogAudio,leaveFogAudio} from './music.js';
 
 const $=id=>document.getElementById(id);
 const dialog=$('upload');
@@ -147,7 +147,7 @@ function setScreen(screen){
   $('toast').hidden=true;$('music-panel').hidden=true;
 }
 function home(){
-  nav++;world?.stop();world=null;$('flare').hidden=true;setScreen('home');$('enter').focus({preventScroll:true});
+  leaveFogAudio();nav++;world?.stop();world=null;$('flare').hidden=true;setScreen('home');$('enter').focus({preventScroll:true});
 }
 function recordVisit(id){
   const memory=memories.find(m=>m.id===id);
@@ -162,7 +162,7 @@ function getCameras(){
 }
 async function enter(memoryId,push=true){
   if(document.body.dataset.screen!=='home')return;
-  onEntry();if(push)history.pushState({screen:'world'},'','#world');
+  onEntry();enterFogAudio();if(push)history.pushState({screen:'world'},'','#world');
   setScreen('entering');$('flare').hidden=false;
   const token=++nav;
   try{
@@ -193,8 +193,12 @@ window.addEventListener('keydown',e=>{
     e.preventDefault();if(!world?.retreat())history.back();
   }else $('music-panel').hidden=true;
 });
-history.replaceState({screen:'home'},'',location.pathname+location.search);
-decorate($('orrery'));homePhotos();refresh().catch(()=>toast('Browser storage is unavailable. You can still explore the starter photographs.'));
+const openInFog=location.hash==='#world';
+const restoringFog=openInFog&&history.state?.screen==='world';
+if(!restoringFog)history.replaceState({screen:'home'},'',location.pathname+location.search);
+decorate($('orrery'));homePhotos();
+refresh().catch(()=>toast('Browser storage is unavailable. You can still explore the starter photographs.'))
+  .then(()=>{if(openInFog)void enter(null,!restoringFog);});
 import('./avatar-stage.js').then(({mountAvatar})=>{
   avatar=mountAvatar($('avatar'),()=>enter());avatar.setVisible(document.body.dataset.screen!=='world');
 }).catch(()=>{$('avatar').textContent='3D avatar needs WebGL.';});

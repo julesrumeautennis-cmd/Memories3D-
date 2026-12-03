@@ -78,3 +78,40 @@ test('guest photographs are credited separately and invalid imports preserve the
   await page.locator('#save').click();await expect(page.locator('#selection')).toContainText('Could not save');
   await page.keyboard.press('Escape');await expect(page.locator('#memory-count')).toHaveText('4 memories');
 });
+
+test('fog collections move the camera, photos return to the fog, and camera access is opt-in',async({page})=>{
+  await page.addInitScript(()=>{
+    window.cameraRequests=0;
+    Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:async()=>{
+      window.cameraRequests++;
+      throw new DOMException('Test camera permission denied','NotAllowedError');
+    }});
+  });
+  await page.goto('/');await page.locator('#enter').click();
+  const world=page.locator('#world');
+  await expect(world.locator('.fog-albums button')).toHaveCount(4);
+  await expect(world.locator('.fog-return')).toBeHidden();
+  await page.getByRole('button',{name:'Studio',exact:true}).click();
+  await expect(world).toHaveAttribute('data-album','Studio');
+  await expect(world.locator('.fog-date')).toHaveText('15 November 2026 · 12:32');
+  await page.getByRole('button',{name:'Sound on',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Sound off',exact:true})).toHaveAttribute('aria-pressed','false');
+  expect(await page.evaluate(()=>window.cameraRequests)).toBe(0);
+  await page.getByRole('button',{name:'Head tracking off',exact:true}).click();
+  await expect(page.locator('#world-caption')).toContainText('Camera unavailable');
+  expect(await page.evaluate(()=>window.cameraRequests)).toBe(1);
+  const memory=page.getByRole('button',{name:'Approach At the studio'});
+  await memory.focus();await page.keyboard.press('Enter');
+  await expect(world).toHaveAttribute('data-detail','studio',{timeout:65_000});
+  await page.getByRole('button',{name:'Return to the fog'}).click();
+  await expect(world).toHaveAttribute('data-approach','');
+  await expect(world).toBeVisible();await page.keyboard.press('Escape');
+  await expect(page.locator('#avatar canvas')).toBeVisible();
+});
+
+test('a direct fog link survives a reload and Escape returns to the avatar',async({page})=>{
+  await page.goto('/#world');await expect(page.locator('.fog-albums')).toBeVisible();
+  await page.reload();await expect(page.locator('.fog-albums button')).toHaveCount(4);
+  await page.keyboard.press('Escape');await expect(page.locator('#world')).toBeHidden();
+  await expect(page.locator('#avatar canvas')).toBeVisible();
+});

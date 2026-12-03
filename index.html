@@ -40,7 +40,17 @@
   </div>
   <aside id="music-panel" hidden><div id="embed"></div><a href="https://open.spotify.com/track/4jjUTIBwv2lS2xAZ3cTi8z" target="_blank" rel="noopener">Open Innerbloom on Spotify ↗</a></aside>
   <section id="world" hidden tabindex="-1" aria-label="Spatial memory archive. Drag to look, scroll or pinch toward a photograph to unfold it. WASD moves through the room. Escape returns.">
-    <canvas aria-label="3D memory room"></canvas><div class="memory-index" aria-label="Focus a memory"></div>
+    <canvas aria-label="3D memory fog"></canvas>
+    <div class="fog-bar">
+      <nav class="fog-albums" aria-label="Memory collections"></nav>
+      <div class="fog-date"></div>
+      <div class="fog-tools">
+        <button type="button" class="fog-sound" aria-pressed="true">Sound on</button>
+        <button type="button" class="fog-head" aria-pressed="false">Head tracking off</button>
+        <button type="button" class="fog-return" hidden>Return to the fog</button>
+      </div>
+    </div>
+    <div class="fog-guide" aria-hidden="true"></div><div class="memory-index" aria-label="Focus a memory"></div>
     <div id="world-caption" aria-live="polite"></div>
   </section>
   <div id="flare" hidden aria-hidden="true"></div>
