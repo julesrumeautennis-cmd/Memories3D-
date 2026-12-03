@@ -1,0 +1,42 @@
+{
+  "robot": {
+    "width": 5712,
+    "height": 4284,
+    "focalPx": 4290.60595703125,
+    "fovY": 53.059509063136794,
+    "medianDepth": 5.898933410644531,
+    "nearDepth": 1.8802846670150757,
+    "farDepth": 10.620473861694336,
+    "splatCount": 1179648
+  },
+  "studio": {
+    "width": 5712,
+    "height": 4284,
+    "focalPx": 2310.326416015625,
+    "fovY": 85.66976844556318,
+    "medianDepth": 1.3454864025115967,
+    "nearDepth": 0.27197378873825073,
+    "farDepth": 22.608795166015625,
+    "splatCount": 1179648
+  },
+  "red-room": {
+    "width": 1110,
+    "height": 1481,
+    "focalPx": 1283.2989501953125,
+    "fovY": 59.972337547913995,
+    "medianDepth": 7.487366199493408,
+    "nearDepth": 0.988384485244751,
+    "farDepth": 12.509953498840332,
+    "splatCount": 1179648
+  },
+  "seafront": {
+    "width": 1179,
+    "height": 660,
+    "focalPx": 936.8628540039062,
+    "fovY": 38.80854301254122,
+    "medianDepth": 60.06019592285156,
+    "nearDepth": 3.0272018909454346,
+    "farDepth": 224.7793731689453,
+    "splatCount": 1179648
+  }
+}

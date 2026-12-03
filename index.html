@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f7">
+  <meta name="description" content="Jules’ personal memory palace. Step inside a spatial archive of photographs reconstructed with Apple SHARP.">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <title>Engram — Memory Palace</title>
+</head>
+<body data-screen="home">
+  <div id="home">
+    <header class="topbar">
+      <div class="brand"><img src="/mark.svg" alt="" width="36" height="36">Engram</div>
+      <button id="add" class="outline"><span class="plus" aria-hidden="true">+</span> Add memories</button>
+    </header>
+    <main class="landing">
+      <section class="intro">
+        <div class="eyebrow"><span class="dash"></span> Jules Rumeau’s archive</div>
+        <h1>Memory<br><em>Palace<span>.</span></em></h1>
+        <p>A space to wander through the moments<br class="wide"> that make you, you.</p>
+        <button id="enter" class="primary"><span class="portal-icon" aria-hidden="true"></span>Enter my world</button>
+        <div class="counter"><span class="beads" aria-hidden="true"><i></i><i></i><i></i></span><span id="memory-count">4 memories in orbit</span></div>
+      </section>
+      <div class="orrery" id="orrery" aria-label="Memories orbiting Jules">
+        <div class="mist"></div><canvas id="orbits" aria-hidden="true"></canvas>
+        <div class="bust-shadow"></div>
+        <button id="avatar" aria-label="Enter your memories through the brain"><img src="/avatar.webp" alt="Jules with a translucent lavender brain" fetchpriority="high"><span class="brain-zoom"></span></button>
+        <div class="satellites" id="satellites"></div>
+      </div>
+    </main>
+    <footer>
+      <div class="music">
+        <button id="sound" aria-label="Play Innerbloom by RÜFÜS DU SOL" aria-expanded="false"><i class="play-icon"></i></button>
+        <div><b>Innerbloom</b><small>RÜFÜS DU SOL</small></div>
+        <div class="wave" aria-hidden="true"></div>
+      </div>
+      <div class="guide"><span class="mouse-icon"></span>Drag to explore <i></i><kbd>esc</kbd> to return</div>
+    </footer>
+  </div>
+  <aside id="music-panel" hidden><div id="embed"></div><a href="https://open.spotify.com/track/4jjUTIBwv2lS2xAZ3cTi8z" target="_blank" rel="noopener">Open Innerbloom on Spotify ↗</a></aside>
+  <section id="world" hidden tabindex="-1" aria-label="Memory space. Drag to rotate, scroll or pinch to approach. Select a memory. Escape to return."><canvas aria-hidden="true"></canvas><div class="nodes"></div></section>
+  <section id="memory" hidden tabindex="-1" aria-label="Memory viewer. Drag to look around, scroll to move. Escape to return."><img id="original" alt=""><div id="splat"></div><div id="viewer-status" role="status"></div></section>
+  <div id="flare" hidden aria-hidden="true"></div>
+  <dialog id="upload">
+    <form method="dialog"><button class="dialog-close" aria-label="Close add memories">×</button></form>
+    <h2>Add memories<span>.</span></h2>
+    <p>Keep a photo in this browser and give it a place in your world.</p>
+    <label class="picker" id="picker"><span class="plus">+</span><b>Choose photos</b><small>or drop them here · JPG, PNG, WebP, AVIF</small><input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/avif" multiple></label>
+    <div id="selection" aria-live="polite"></div>
+    <label class="field">People in these photos <small>(optional)</small><input id="people" maxlength="180" placeholder="Names, separated by commas"></label>
+    <label class="check"><input type="checkbox" id="link-faces"> Link similar faces on this device</label>
+    <label class="check"><input type="checkbox" id="build3d" checked> Build in 3D with Apple SHARP</label>
+    <p class="detail">Uses your device. The first reconstruction downloads a 660 MB model. You can explore while it works.</p>
+    <button id="save" class="primary" disabled>Add to my world</button>
+    <div id="jobs" role="status"></div>
+  </dialog>
+  <div id="toast" hidden role="status"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
