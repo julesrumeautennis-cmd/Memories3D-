@@ -38,5 +38,55 @@
     "nearDepth": 3.0272018909454346,
     "farDepth": 224.7793731689453,
     "splatCount": 1179648
+  },
+  "golden-gate": {
+    "width": 3000,
+    "height": 2000,
+    "focalPx": 2500.0,
+    "fovY": 43.60281897270362,
+    "medianDepth": 31.40362548828125,
+    "nearDepth": 1.6148648262023926,
+    "farDepth": 131.28749084472656,
+    "splatCount": 1179648
+  },
+  "redwoods": {
+    "width": 3600,
+    "height": 2700,
+    "focalPx": 3120.188720703125,
+    "fovY": 46.79300177883771,
+    "medianDepth": 3.999892473220825,
+    "nearDepth": 1.7431344985961914,
+    "farDepth": 18.675432205200195,
+    "splatCount": 1179648
+  },
+  "kyoto": {
+    "width": 3600,
+    "height": 2400,
+    "focalPx": 3000.0,
+    "fovY": 43.60281897270362,
+    "medianDepth": 11.134797096252441,
+    "nearDepth": 6.786945819854736,
+    "farDepth": 418.6920166015625,
+    "splatCount": 1179648
+  },
+  "arches": {
+    "width": 1496,
+    "height": 1134,
+    "focalPx": 1301.6209716796875,
+    "fovY": 47.07691156973008,
+    "medianDepth": 12.324662208557129,
+    "nearDepth": 0.745847761631012,
+    "farDepth": 66.3242416381836,
+    "splatCount": 1179648
+  },
+  "tetons": {
+    "width": 3000,
+    "height": 2402,
+    "focalPx": 2664.727294921875,
+    "fovY": 48.52244405194601,
+    "medianDepth": 47.71399688720703,
+    "nearDepth": 11.519614219665527,
+    "farDepth": 391.1853942871094,
+    "splatCount": 1179648
   }
 }

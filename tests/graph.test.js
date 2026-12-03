@@ -24,6 +24,13 @@ test('each seeded scene includes a complete 3D Gaussian model and the source cam
   for(const memory of seeds){
     const data=gunzipSync(await readFile('public'+memory.splat));
     assert.equal(data.subarray(0,4).toString(),'NGSP');
+    const mini=gunzipSync(await readFile('public'+memory.mini));
+    const pearl=gunzipSync(await readFile('public'+memory.pearl));
+    assert.equal(pearl.subarray(0,4).toString(),'NGSP');
+    assert.equal(pearl.length,16+20*pearl.readUInt32LE(8));
+    assert.ok(pearl.readUInt32LE(8)>1_000 && pearl.length<mini.length/5);
+    assert.equal(mini.subarray(0,4).toString(),'NGSP');
+    assert.ok(mini.readUInt32LE(8)>15_000 && mini.length<data.length/20);
     assert.equal(data.readUInt32LE(8),cameras[memory.id].splatCount);
     assert.ok(data.length>12_000_000 && cameras[memory.id].splatCount>1_000_000);
     assert.ok(cameras[memory.id].nearDepth>0 && cameras[memory.id].fovY<120);

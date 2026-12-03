@@ -47,3 +47,12 @@ export async function prepare(file) {
     return {id:Array.from(new Uint8Array(digest),i=>i.toString(16).padStart(2,'0')).join(''),thumb:canvas.toDataURL('image/webp',.82)};
   } finally {bitmap.close();}
 }
+
+export async function saveOverview(key,blob) {
+  const db=await database();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('scenes','readwrite');
+    tx.objectStore('scenes').put(blob,key);
+    tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error);
+  });
+}

@@ -1,42 +1,60 @@
 import {test,expect} from '@playwright/test';
 import {resolve} from 'node:path';
-test('enter the white space, explore a real splat, then return with Escape',async({page})=>{
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+
+test('play with the 3D character, then unfold a Gaussian memory by scrolling',async({page})=>{
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');
-  await page.getByRole('button',{name:'Enter your memories through the brain'}).click();
-  await expect(page.locator('#world .node')).toHaveCount(4);
+  const avatar=page.locator('#avatar canvas');
+  await expect(avatar).toBeVisible();
+  const box=await avatar.boundingBox();
+  const x=box.x+box.width*.5,y=box.y+box.height*.52;
+  const front=await avatar.screenshot();
+  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+box.width*.42,y,{steps:6});await page.mouse.up();
+  await expect(page.locator('#world')).toBeHidden();
+  await expect.poll(async()=>front.equals(await avatar.screenshot())).toBe(false);
+  await page.locator('#avatar').focus();await page.keyboard.press('Space');
+  await page.locator('#enter').click();
+  const world=page.locator('#world');
+  await expect(world).toHaveAttribute('data-overviews','9',{timeout:65_000});
   await expect(page.locator('#add')).toBeHidden();
-  await expect(page.getByRole('button',{name:/escape|exit|back/i})).toHaveCount(0);
-  const node=page.getByRole('button',{name:'Open Golden hour'});
-  const before=await node.boundingBox();await page.mouse.move(480,320);await page.mouse.down();
-  await page.mouse.move(530,350,{steps:6});await page.mouse.up();
-  await expect.poll(async()=>Math.abs((await node.boundingBox()).x-before.x)).toBeGreaterThan(2);
-  await node.click();
-  await expect(page.locator('#splat.ready canvas')).toBeVisible({timeout:65_000});
-  await page.mouse.move(480,330);await page.mouse.down();await page.mouse.move(540,295,{steps:5});await page.mouse.up();
-  await page.keyboard.press('Escape');await expect(page.locator('#world')).toBeVisible();
-  await page.keyboard.press('Escape');await expect(page.locator('#avatar')).toBeVisible();
+  expect(await world.locator('canvas').count()).toBe(1);
+  const sameCanvas=await world.locator('canvas').elementHandle();
+  await page.mouse.move(480,355);
+  for(let i=0;i<7;i++)await page.mouse.wheel(0,-150);
+  await expect(world).toHaveAttribute('data-approach','seafront');
+  await expect(world).toHaveAttribute('data-detail','seafront',{timeout:65_000});
+  expect(await sameCanvas.evaluate(c=>c===document.querySelector('#world canvas'))).toBe(true);
+  await page.mouse.down();await page.mouse.move(545,325,{steps:3});await page.mouse.up();
+  await page.mouse.wheel(0,900);await page.keyboard.press('Escape');
+  await expect(world).toHaveAttribute('data-approach','',{timeout:8000});
+  await page.keyboard.press('Escape');
+  await expect(avatar).toBeVisible();
   expect(errors).toEqual([]);
 });
-test('mobile upload survives reload, opens from the archive and duplicates retain one node',async({page})=>{
+
+test('mobile keeps an imported photo across reloads and approaches it inside the room',async({page})=>{
   await page.setViewportSize({width:390,height:844});await page.goto('/');
   const path=resolve('public/memories/seafront-thumb.webp');
-  async function addFile(){
+  async function add(){
     await page.locator('#add').click();await page.locator('#files').setInputFiles(path);
     await page.locator('#build3d').uncheck();await page.locator('#people').fill('Jules');
-    await page.locator('#save').click();await expect(page.locator('dialog')).toBeHidden();
+    await page.locator('#save').click();await expect(page.locator('#upload')).toBeHidden();
   }
-  await addFile();await expect(page.locator('#memory-count')).toHaveText('5 memories in orbit');
-  await addFile();await page.reload();await expect(page.locator('#memory-count')).toHaveText('5 memories in orbit');
-  await page.getByRole('button',{name:'Explore seafront thumb'}).click();await expect(page.locator('#original')).toBeVisible();
-  await expect(page.locator('#original')).toHaveAttribute('src',/^blob:/);
-  await page.goBack();await expect(page.locator('#world')).toBeVisible();
+  await add();await add();await page.reload();
+  await expect(page.locator('#memory-count')).toHaveText('5 memories');
+  await page.getByRole('button',{name:'Explore seafront thumb'}).click();
+  await expect(page.locator('#world')).toHaveAttribute('data-approach',/^[a-f0-9]{64}$/);
+  await expect(page.locator('.memory-index button')).toHaveCount(10);
   await page.goBack();await expect(page.locator('#add')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
-test('unsupported files report an error and keep the archive intact',async({page})=>{
-  await page.goto('/');await page.locator('#add').click();
+
+test('guest photographs are credited separately and invalid imports preserve the collection',async({page})=>{
+  await page.goto('/');await page.getByRole('button',{name:'5 guest photographs'}).click();
+  await expect(page.locator('#credit-list li')).toHaveCount(5);await page.keyboard.press('Escape');
+  await page.locator('#add').click();
   await page.locator('#files').setInputFiles({name:'broken.jpg',mimeType:'image/jpeg',buffer:Buffer.from('invalid')});
   await page.locator('#save').click();await expect(page.locator('#selection')).toContainText('Could not save');
-  await page.keyboard.press('Escape');await expect(page.locator('#memory-count')).toHaveText('4 memories in orbit');
+  await page.keyboard.press('Escape');await expect(page.locator('#memory-count')).toHaveText('4 memories');
 });

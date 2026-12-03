@@ -1,0 +1,47 @@
+{
+  "golden-gate": {
+    "title": "The Golden Gate Bridge at Baker Beach",
+    "author": "Christian Mehlführer",
+    "url": "https://commons.wikimedia.org/wiki/File:GoldenGateBridge_BakerBeach_MC.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/GoldenGateBridge_BakerBeach_MC.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized, re-encoded, and reconstructed into 3D Gaussian splats with Apple SHARP."
+  },
+  "redwoods": {
+    "title": "The Oregon Redwood Trail, Rogue River–Siskiyou National Forest",
+    "author": "Kim Hunter, U.S. Forest Service",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Oregon_Redwood_Trail,_Rogue_River_Siskiyou_National_Forest_(24627998594).jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/The_Oregon_Redwood_Trail%2C_Rogue_River_Siskiyou_National_Forest_%2824627998594%29.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
+    "changes": "Resized, re-encoded, and reconstructed into 3D Gaussian splats with Apple SHARP."
+  },
+  "kyoto": {
+    "title": "Sannenzaka Street, Kyoto",
+    "author": "Andrea Schaffer",
+    "url": "https://commons.wikimedia.org/wiki/File:Sannenzaka_street,_Kyoto_(3811257874).jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Sannenzaka_street%2C_Kyoto_%283811257874%29.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized, re-encoded, and reconstructed into 3D Gaussian splats with Apple SHARP."
+  },
+  "arches": {
+    "title": "Delicate Arch",
+    "author": "U.S. National Park Service",
+    "url": "https://commons.wikimedia.org/wiki/File:Delicatearch.png",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Delicatearch.png",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
+    "changes": "Resized, re-encoded, and reconstructed into 3D Gaussian splats with Apple SHARP."
+  },
+  "tetons": {
+    "title": "The Tetons and the Snake River",
+    "author": "Ansel Adams, U.S. National Park Service",
+    "url": "https://commons.wikimedia.org/wiki/File:Adams_The_Tetons_and_the_Snake_River.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Adams_The_Tetons_and_the_Snake_River.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
+    "changes": "Resized, re-encoded, and reconstructed into 3D Gaussian splats with Apple SHARP."
+  }
+}
